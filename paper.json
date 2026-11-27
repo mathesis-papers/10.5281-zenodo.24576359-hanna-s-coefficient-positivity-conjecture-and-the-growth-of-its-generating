@@ -1,0 +1,66 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 66619,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "1387a150aca1d74e69c8be31aa005e13d87bf1c48c4365cb5e26bbd4d0b8f034",
+      "sha256": "1387a150aca1d74e69c8be31aa005e13d87bf1c48c4365cb5e26bbd4d0b8f034"
+    },
+    "source": {
+      "bytes": 9246,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "3f220c646a17c414bf299fab7f0bbcc783f88372ef69733213a2c9cee3bbc217",
+      "sha256": "3f220c646a17c414bf299fab7f0bbcc783f88372ef69733213a2c9cee3bbc217"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We prove Paul D. Hanna's conjecture that OEIS A382316 has no negative terms (rev. 11, COMMENTS; FORMULA (1)). The defining equation has a unique normalized formal solution, and every positive-degree coefficient is a positive integer. The same two-series system that proves positivity gives radius of convergence 1 and two-sided bounds of order t^(-alpha) for the logarithm of the generating function at exp(-t) as t decreases to zero, where 2^(-alpha)/(1-2^(-alpha))+3^(-alpha)=1.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "lean_source": {
+      "revision": "8a9173761a0a8ce40a4238793b5c18e452f76446",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/8a9173761a0a8ce40a4238793b5c18e452f76446/D5/S1/Recurrence/Invariants/HannaA382316CoefficientPositivity.lean#L265"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 66619,
+      "sha256": "1387a150aca1d74e69c8be31aa005e13d87bf1c48c4365cb5e26bbd4d0b8f034",
+      "url": "/api/v1/collected-papers/hanna-a382316/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-27T10:31:19.857029467Z",
+    "record": "hanna-a382316",
+    "repository_name": "hanna-a382316",
+    "source": {
+      "bytes": 9246,
+      "sha256": "3f220c646a17c414bf299fab7f0bbcc783f88372ef69733213a2c9cee3bbc217",
+      "url": "/api/v1/collected-papers/hanna-a382316/files/source?version=2"
+    },
+    "title": "Hanna's coefficient-positivity conjecture and the growth of its generating function",
+    "versions": [
+      {
+        "previous_version": null,
+        "published_on": "2026-11-27T10:31:19.857029467Z",
+        "revision": "2",
+        "version": 2
+      }
+    ],
+    "work": "hanna-a382316"
+  }
+}

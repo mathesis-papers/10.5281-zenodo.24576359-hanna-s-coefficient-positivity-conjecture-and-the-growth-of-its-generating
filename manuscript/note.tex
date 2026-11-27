@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Hanna's coefficient-positivity conjecture and the growth of its generating function},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Formal power series; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Hanna's coefficient-positivity conjecture and the growth of its generating function}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Paul D. Hanna's conjecture that OEIS A382316 has no negative terms
+\cite[rev.~11, COMMENTS; FORMULA (1)]{oeis}. The defining equation has a unique
+normalized formal solution, and every positive-degree coefficient is a
+positive integer. The same two-series system that proves positivity gives
+radius of convergence $1$ and two-sided bounds of order $t^{-\alpha}$ for
+the logarithm of the generating function at $e^{-t}$ as $t\downarrow0$,
+where $2^{-\alpha}/(1-2^{-\alpha})+3^{-\alpha}=1$.
+\end{abstract}
+
+Hanna added the comment ``Conjecture: there are no negative terms'' to
+A382316 in revision~6 \cite[revision~6, COMMENTS]{history}. For a formal
+series $H$, write $H_j=H(x^j)$ and $[x^n]H$ for its coefficient of $x^n$.
+We work in $\mathbb Q[[x]]$ and interpret quotients by nonzero series in
+the Laurent-series field $\mathbb Q((x))$.
+
+\begin{theorem}\label{thm:main}
+There is a unique $A\in\mathbb Q[[x]]$ such that $[x^0]A=0$, $[x^1]A=1$ and
+\begin{equation}\label{eq:original}
+ A=A_2+\frac{A_2^2 A_3}{A_6}.
+\end{equation}
+For every integer $n\ge 1$, $[x^n]A$ is a positive integer.
+\end{theorem}
+
+\begin{proof}
+Write $A=xF$ with $F(0)=1$. Since $A_6=x^6F_6$ and $F_6$ is a unit,
+\eqref{eq:original} is equivalent to $F=xF_2+F_2^2F_3/F_6$.
+Let $G=F/F_2$, also with constant coefficient~$1$. Substituting $x^3$
+into $F=F_2G$ gives $F_3=F_6G_3$. Thus the normalized equation is
+equivalent to the system
+\begin{equation}\label{eq:system}
+ G=x+F_2G_3,\qquad F=F_2G,
+\end{equation}
+with $F(0)=G(0)=1$. Conversely, for any such pair the second equation
+gives $G_3=F_3/F_6$; multiplying the first by $F_2$ gives the normalized
+equation for $F$.
+
+Set $f_n=[x^n]F$, $g_n=[x^n]G$, and $f_0=g_0=1$. For $n\ge1$ the system
+is equivalent to the following, where all summation indices are nonnegative
+integers unless otherwise indicated, and $\mathbf 1_{n=1}$ is $1$ at $n=1$
+and $0$ otherwise:
+\begin{align}
+ g_n&=\mathbf 1_{n=1}+\sum_{2i+3j=n}f_i g_j,\label{eq:g}\\
+ f_n&=g_n+\sum_{i\ge1,\;2i+j=n} f_i g_j.\label{eq:f}
+\end{align}
+In \eqref{eq:g} both indices are smaller than $n$, and the same is true
+of the indices in the sum in \eqref{eq:f}. Thus one computes $g_n$ first
+and then $f_n$, obtaining exactly one pair of series. The two constant
+coefficients satisfy \eqref{eq:system} as well, and induction gives
+$f_n,g_n\in\mathbb Z_{\ge0}$.
+
+In fact, $f_n\ge g_n$ and $g_1=1$. For $n=2k\ge2$,
+the term $(i,j)=(k,0)$ in \eqref{eq:g} gives $g_n\ge f_k$;
+for $n=2k+3\ge3$, the term $(k,1)$ gives $g_n\ge f_k g_1=f_k$.
+Since $k<n$ in both cases and $f_0=1$, strong induction gives
+$f_n>0$ for every $n\ge0$. Now $[x^n]A=f_{n-1}$ for $n\ge1$.
+\end{proof}
+
+\begin{corollary}\label{cor:dyadic}
+The solution also satisfies the dyadic expansion in A382316, FORMULA~(2):
+\begin{equation}\label{eq:dyadic}
+ A(x)=\sum_{r\ge1}
+ \frac{A(x^{2^r})^2 A(x^{3\cdot2^{r-1}})}{A(x^{3\cdot2^r})}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For $B=A_2^2 A_3/A_6$, equation~\eqref{eq:original} says $A=A_2+B$.
+Iterating gives $A(x)=A(x^{2^m})+\sum_{j=0}^{m-1}B(x^{2^j})$.
+Both $A$ and $B$ have lowest degree $1$: for $B$ the degree is $4+3-6=1$.
+Hence the remainder has lowest degree $2^m$ and each coefficient of the
+sum stabilizes. Expanding $B$ and setting $r=j+1$ yields \eqref{eq:dyadic}.
+\end{proof}
+
+\section*{Convergence and growth}
+
+\begin{theorem}\label{thm:growth}
+The series $A$ has radius of convergence $1$ and maps $[0,1)$ strictly
+increasingly onto $[0,\infty)$. Let $\alpha$ be the unique positive solution of
+\begin{equation}\label{eq:exponent}
+ \frac{2^{-\alpha}}{1-2^{-\alpha}}+3^{-\alpha}=1.
+\end{equation}
+There are constants $c,C>0$ such that for all sufficiently small $t>0$,
+\begin{equation}\label{eq:growth}
+ c t^{-\alpha}\le \log A(e^{-t})\le C t^{-\alpha}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $0\le r\le 1/8$, the partial sums of $F(r)$ and $G(r)$ are bounded by
+$1+4r$ and $1+2r$, respectively. In fact, from \eqref{eq:system} the
+degree-$N$ truncation of $G$ is bounded at $r$ by
+$r+(1+4r^2)(1+2r^3)\le 1+2r$, using the lower-degree truncations of $F$
+and $G$ at $r^2$ and $r^3$. The degree-$N$ truncation of $F$ is then at
+most $(1+4r^2)(1+2r)\le 1+4r$. Both inequalities hold on the indicated
+interval, so induction from degree zero proves the bounds. For any
+$0<r<1$, convergence of both series at $r^2$ implies convergence at $r$:
+$G(r^3)$ also converges by nonnegativity, and the two identities in
+\eqref{eq:system} are sums and products of nonnegative series there.
+Some repeated square of $r$ is at most $1/8$, proving convergence for
+every $r<1$ and absolute convergence on $|x|<1$. Since $[x^n]A\ge1$
+for all $n\ge1$, $A(r)\ge r/(1-r)$. This gives radius exactly $1$ and
+unboundedness at $1$. Positivity and the linear term give strict
+increase, hence the stated range by continuity.
+
+Put $U(t)=\log F(e^{-t})$, $V(t)=\log G(e^{-t})$, and
+$E(t)=\log(1+e^{-t}/(F(e^{-2t})G(e^{-3t})))$. These functions are
+continuous for $t>0$; $U,V>0$ and $0<E\le\log 2<1$. Taking logs of
+\eqref{eq:system} gives
+\begin{equation}\label{eq:log}
+ \binom{U(t)}{V(t)}=
+ \binom{2U(2t)+V(3t)}{U(2t)+V(3t)}+E(t)\binom{1}{1}.
+\end{equation}
+The left-hand side of \eqref{eq:exponent} decreases continuously from
+infinity to zero for $\alpha>0$. For its unique root, set $b=1-2^{-\alpha}$.
+The pair $t^{-\alpha}(1,b)$ satisfies \eqref{eq:log} with $E=0$, by
+\eqref{eq:exponent}. Consequently a positive multiple of this pair is a
+lower bound for $(U,V)$ on $[1,3]$ and remains one under
+\eqref{eq:log}. For an upper bound, take $M t^{-\alpha}(1,b)-(1,1)$
+with $M$ large enough on $[1,3]$. Applying the right-hand side of
+\eqref{eq:log} to this pair gives $M t^{-\alpha}(1,b)-(3,2)+E(t)(1,1)$,
+which is componentwise no larger than the proposed upper bound.
+The comparisons therefore propagate to all $0<t\le1$, by induction on
+the intervals $[2^{-k},2^{-k+1}]$ for integers $k\ge1$: both $2t$ and
+$3t$ are in $[2^{-k+1},3]$ on each step. Finally
+$\log A(e^{-t})=U(t)-t$, which gives \eqref{eq:growth}.
+\end{proof}
+
+\begin{corollary}\label{cor:cumulative}
+For positive integers $N$, write $S(N)=\sum_{n=1}^N[x^n]A$ and set
+$\beta=\alpha/(1+\alpha)$. There are constants $c',C'>0$ such that
+$c'N^\beta\le\log S(N)\le C'N^\beta$ for all sufficiently large $N$.
+\end{corollary}
+
+\begin{proof}
+For $t=N^{-1/(1+\alpha)}$, the inequality $S(N)\le e^{Nt}A(e^{-t})$
+and \eqref{eq:growth} give the upper bound. For the lower bound, take
+$t=K N^{-1/(1+\alpha)}$ with $K^{1+\alpha}\ge2(C2^\alpha+1)$, where
+$C$ is from \eqref{eq:growth}. The part of $A(e^{-t})$ of degrees larger
+than $N$ is at most $e^{-Nt/2}A(e^{-t/2})\le \exp(-t^{-\alpha})$ for
+large $N$, whereas $A(e^{-t})\ge\exp(c t^{-\alpha})$. Dropping the
+weights $e^{-nt}$ on the first $N$ terms can only increase their sum.
+This yields the lower bound.
+\end{proof}
+
+\paragraph{Proof scope.}
+The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/8a9173761a0a8ce40a4238793b5c18e452f76446/D5/S1/Recurrence/Invariants/HannaA382316CoefficientPositivity.lean\#L265}{\texttt{HannaA382316CoefficientPositivity.result}}
+proves existence and nonnegativity for every normalized solution in
+$\mathbb Q[[x]]$. Uniqueness, integrality, strict positivity, the dyadic
+expansion and the analytic bounds are established by the written arguments
+above. As separate finite checks, exact coefficient recursions agree with
+the OEIS table for $1\le n\le1030$ \cite{bfile}, and rational intervals
+certify the decimal prefixes in the entry's specific-value examples
+\cite[EXAMPLE]{oeis}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} P. D. Hanna, OEIS A382316, \emph{G.f. satisfies
+$A(x)=A(x^2)+A(x^2)^2 A(x^3)/A(x^6)$, with $A(0)=0$ and $A'(0)=1$},
+The On-Line Encyclopedia of Integer Sequences (2025), revision~11.
+\url{https://oeis.org/A382316/internal}.
+\bibitem{history} OEIS A382316, revision history, revision~6 (9 May 2025).
+\url{https://oeis.org/history?seq=A382316}.
+\bibitem{bfile} P. D. Hanna, \emph{Table of $n,a(n)$ for $n=1,\dots,1030$},
+OEIS A382316. \url{https://oeis.org/A382316/b382316.txt}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

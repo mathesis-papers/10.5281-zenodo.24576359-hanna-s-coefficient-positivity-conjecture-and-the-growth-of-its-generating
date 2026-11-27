@@ -1,0 +1,15 @@
+{
+  "id": "hanna-a382316",
+  "revision": 2,
+  "problem_ids": ["hanna-a382316"],
+  "topic": "Strict positivity and generating-function growth for OEIS A382316",
+  "title": "Hanna's coefficient-positivity conjecture and the growth of its generating function",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We prove Paul D. Hanna's conjecture that OEIS A382316 has no negative terms (rev. 11, COMMENTS; FORMULA (1)). The defining equation has a unique normalized formal solution, and every positive-degree coefficient is a positive integer. The same two-series system that proves positivity gives radius of convergence 1 and two-sided bounds of order t^(-alpha) for the logarithm of the generating function at exp(-t) as t decreases to zero, where 2^(-alpha)/(1-2^(-alpha))+3^(-alpha)=1.",
+  "summary": "The Lean declaration proves existence and nonnegativity for normalized rational solutions. The written arguments prove uniqueness, integrality, strict positivity, the dyadic expansion, radius of convergence 1, and two-sided growth bounds for the logarithms of the generating function and of the partial coefficient sums. Two integer recursions reproduce table entries 1 through 1030; rational enclosures certify 12 root brackets and 20 value intervals.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/8a9173761a0a8ce40a4238793b5c18e452f76446/D5/S1/Recurrence/Invariants/HannaA382316CoefficientPositivity.lean#L265"
+}
