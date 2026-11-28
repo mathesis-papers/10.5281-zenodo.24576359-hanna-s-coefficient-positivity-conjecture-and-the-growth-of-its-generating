@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24576359",
     "current_version": 2,
     "doi": "10.5281/zenodo.24576360",
+    "kind": "note",
     "lean_source": {
       "revision": "8a9173761a0a8ce40a4238793b5c18e452f76446",
       "url": "https://github.com/the-omega-institute/trureturing/blob/8a9173761a0a8ce40a4238793b5c18e452f76446/D5/S1/Recurrence/Invariants/HannaA382316CoefficientPositivity.lean#L265"
@@ -55,10 +56,12 @@
     "title": "Hanna's coefficient-positivity conjecture and the growth of its generating function",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-27T10:31:19.857029467Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "hanna-a382316"
