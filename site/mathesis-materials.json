@@ -1,6 +1,9 @@
 {
   "doi": "10.5281/zenodo.24576360",
-  "reading": {},
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.24576359-hanna-s-coefficient-positivity-conjecture-and-the-growth-of-its-generating/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.24576359-hanna-s-coefficient-positivity-conjecture-and-the-growth-of-its-generating/zh/"
+  },
   "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.24576359-hanna-s-coefficient-positivity-conjecture-and-the-growth-of-its-generating",
   "schema": "mathesis.materials.v1",
   "site_url": "https://papers.trureturing.org/10.5281-zenodo.24576359-hanna-s-coefficient-positivity-conjecture-and-the-growth-of-its-generating/",
